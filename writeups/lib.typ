@@ -3,7 +3,7 @@
 // The writeups read the Rust sources in src/bin/, so they compile with the
 // repository as the Typst root. `cargo writeup <day>` does that for you; by hand:
 //   typst compile --root . writeups/01.typ writeups/pdf/day-01.pdf
-#import "@local/craken-report:0.1.0": *
+#import "@preview/craken-report:0.1.0": *
 
 #let author = "Pietro Agnoli"
 #let year = 2026

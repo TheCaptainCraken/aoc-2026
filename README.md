@@ -7,7 +7,7 @@ This year has 12 puzzles, one a day from 1 to 12 December. Every day has two par
 ## Requirements
 
 - Rust 1.88 or newer (edition 2024).
-- For the writeups: Typst 0.15 and the `craken-report` template installed as a local package, `@local/craken-report:0.1.0`, with its fonts. The template's `install.sh` sets up both.
+- For the writeups: Typst 0.15 and the fonts of the `craken-report` template. The template itself, `@preview/craken-report:0.1.0`, downloads from Typst Universe on the first compile; the fonts are in [`craken-report-fonts.zip`](https://github.com/TheCaptainCraken/craken-report/releases/download/v0.1.0/craken-report-fonts.zip).
 
 ## A day, start to finish
 
