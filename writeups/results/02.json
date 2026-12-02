@@ -1,0 +1,13 @@
+{
+  "day": 2,
+  "part1": {
+    "answer": "3368",
+    "runs": 1,
+    "time_ns": 8666
+  },
+  "part2": {
+    "answer": "5629",
+    "runs": 1,
+    "time_ns": 14658
+  }
+}
