@@ -94,6 +94,10 @@ In VS Code or Neovim with Tinymist, set its `rootPath` setting to the repository
 
 The times in a writeup come from the last `cargo solve` or `cargo time`, so run one of them before the final build.
 
+### Publishing
+
+On every push to `master`, the `Writeups` GitHub Action builds every writeup and merges them into one `aoc-2026-writeups.pdf`, with a bookmark for each day. It then publishes that PDF as the `writeups` release, replacing the previous build. It can also be run by hand from the Actions tab.
+
 ## Layout
 
 ```plain

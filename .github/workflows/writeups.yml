@@ -1,0 +1,69 @@
+# On every push to master: builds every writeup, merges them into one PDF and
+# publishes it as the "writeups" release, replacing the previous one.
+name: Writeups
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Two pushes close together: the later one wins, the earlier one is cancelled.
+concurrency:
+  group: writeups
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  TYPST_VERSION: 0.15.1
+  FONTS_URL: https://github.com/TheCaptainCraken/craken-report/releases/download/v0.1.0/craken-report-fonts.zip
+  PDF: aoc-2026-writeups.pdf
+  TAG: writeups
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Typst
+        run: |
+          curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" \
+            | tar -xJ --strip-components=1 -C /usr/local/bin typst-x86_64-unknown-linux-musl/typst
+          typst --version
+
+      - name: Install the craken-report fonts
+        run: |
+          curl -fsSL -o fonts.zip "$FONTS_URL"
+          unzip -q fonts.zip -d "$RUNNER_TEMP/fonts"
+
+      - name: Cache Typst packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/typst/packages
+          key: typst-packages-${{ hashFiles('writeups/lib.typ') }}
+
+      - name: Build each writeup
+        run: |
+          mkdir -p writeups/pdf
+          for src in writeups/[0-9][0-9].typ; do
+            day=$(basename "$src" .typ)
+            typst compile --root . --font-path "$RUNNER_TEMP/fonts" "$src" "writeups/pdf/day-$day.pdf"
+          done
+
+      - name: Merge into one PDF
+        run: |
+          pip install --quiet pypdf
+          python .github/scripts/merge-writeups.py "$PDF" writeups/pdf/day-*.pdf
+
+      # Recreated rather than updated, so the tag moves to this commit and the
+      # release shows the date of the latest build.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "$TAG" --cleanup-tag --yes || true
+          gh release create "$TAG" "$PDF" --target "$GITHUB_SHA" --latest \
+            --title "Writeups" \
+            --notes "Every writeup so far, in one PDF. Built from ${GITHUB_SHA::7}."
