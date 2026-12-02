@@ -45,13 +45,9 @@ The catch is some of the possible IDs may never appear: with a count of zero the
 
 #item(day, "part_two") <lst:part-two>
 
-= Results <sec:results>
-
-#results(day)
-
 = What I learned <sec:learned>
 
-- `std::cmp::Reverse` turns an ascending sort key into a descending one without a custom comparator. (super handy)
+`std::cmp::Reverse` turns an ascending sort key into a descending one without a custom comparator. (super handy)
 
 // The solution, without the runner and tests every day shares, as an appendix.
 #show: appendix
