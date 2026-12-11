@@ -1,0 +1,13 @@
+{
+  "day": 10,
+  "part1": {
+    "answer": "56958648320",
+    "runs": 1,
+    "time_ns": 295717
+  },
+  "part2": {
+    "answer": null,
+    "runs": 1,
+    "time_ns": 30
+  }
+}
